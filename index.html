@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Reader</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reader">
+<meta name="theme-color" content="#fbfaf6">
+<!-- no manifest on purpose: its start_url would replace the link, and the key after # would be lost on the home screen -->
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="lib"><header><h1>Books</h1><button id="more" class="ic" aria-label="Sync settings"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg></button></header>
+<p id="libmsg" role="status"></p><div id="shelf"></div><input id="file" type="file" accept=".epub,application/epub+zip" hidden></main>
+<main id="rd" hidden>
+  <div id="head"></div>
+  <div id="view" tabindex="-1"><div id="flow"></div></div>
+  <button id="foot" aria-label="Change what the footer shows"><span id="fl"></span><span id="fr"></span></button>
+  <button id="chip" hidden></button><button id="mark" hidden>Highlight</button>
+  <div id="ribbon" hidden></div>
+  <nav id="top" class="bar" inert><button class="ic" id="home" aria-label="Back to books"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sp"></span>
+    <button class="ic" id="bfind" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+    <button class="ic" id="baa" aria-label="Text and theme"><b>Aa</b></button>
+    <button class="ic" id="btoc" aria-label="Contents, bookmarks and highlights"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <button class="ic" id="bbm" aria-label="Bookmark this page" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></nav>
+  <div id="bot" class="bar" inert><div id="sl"></div><input id="seek" type="range" min="0" max="1000" aria-label="Position in book"></div>
+</main>
+<dialog id="dlg"></dialog>
+<script src="epub.js"></script><script src="app.js"></script>
+</body></html>

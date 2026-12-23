@@ -27,6 +27,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #flow .c{text-align:center}#flow .r{text-align:right}#flow .i{font-style:italic}#flow .ni{font-style:normal}#flow .w{font-weight:700}#flow .k{font-variant-caps:small-caps}#flow .kk{font-variant-caps:all-small-caps}#flow .u{text-transform:uppercase}
 #flow :is(h1,h2,h3,h4,h5,h6){line-height:1.25;margin:1.4em 0 1em;text-align:center;font-weight:600;break-after:avoid;break-inside:avoid;hyphens:manual;-webkit-hyphens:manual}#flow h1{font-size:1.5em;margin-top:2.2em;margin-bottom:1.6em}#flow h2{font-size:1.3em}#flow :is(h3,h4,h5,h6){font-size:1.1em}
 #flow hr{border:0;height:1px;width:3.2em;background:var(--line);margin:1.5em auto}
+#flow hr:has(+.c){display:none}#flow hr+.c{margin:1em 0}
 #flow blockquote{margin:1em 1.4em}#flow :is(ul,ol){padding-left:1.4em}#flow pre{white-space:pre-wrap;font-size:.85em}#flow table{max-width:100%;border-collapse:collapse;font-size:.9em}#flow :is(td,th){padding:.2em .5em;vertical-align:top}
 #flow img{max-width:100%;max-height:var(--h);object-fit:contain;vertical-align:middle}#flow img.pl{display:block;width:100%;height:var(--h)}#flow a{color:inherit;text-decoration-color:var(--mut)}#flow sup,#flow sub{line-height:0}
 .tail{break-before:column;-webkit-column-break-before:always;height:1px}

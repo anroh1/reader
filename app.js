@@ -215,4 +215,7 @@ $('more').onclick=()=>{const on=!!cfg().token;sheet(`<div class="in"><h2>Sync be
 document.addEventListener('visibilitychange',()=>{turnAt=0;wake(!document.hidden);sync()});addEventListener('online',()=>{sync();fromLink()});
 
 (async()=>{const last=LS('rd-open');if(last)await open_(last);else await library();sync();fromLink();
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+  // updates: check on return to the app; once a new version is in, load it the next time the app comes back (the place is saved)
+  if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let fresh=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{fresh=had});
+    const reg=await navigator.serviceWorker.register('sw.js').catch(()=>null);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(fresh)location.reload();else if(reg)reg.update().catch(()=>{})})}})();

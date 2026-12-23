@@ -160,7 +160,7 @@ $('mark').addEventListener('pointerdown',e=>e.preventDefault());
 $('mark').onclick=()=>{if(!sel)return;const H=rec(B.id).hl,t=Date.now();if(sel.hit.length)for(const [k,h] of sel.hit)H[k]={...h,del:1,t};else H[sel.s+':'+sel.o+':'+sel.e]={s:sel.s,o:sel.o,e:sel.e,t};sel=null;$('mark').hidden=true;getSelection().removeAllRanges();save();paint()};
 
 /* sheets */
-const dlg=$('dlg');function sheet(h){dlg.innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+const dlg=$('dlg');function sheet(h,full){dlg.className=full?'full':'';dlg.innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const seg=(k,L)=>`<div class="seg" data-k="${k}">${L.map(([v,t,l])=>`<button data-v="${v}" aria-pressed="${String(set[k])===String(v)}"${l?` aria-label="${l}"`:''}>${t}</button>`).join('')}</div>`;
 const lines=g=>`<svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6"><path d="${[0,1,2].map(i=>`M2 ${10+(i-1)*g}h16`).join('')}"/></svg>`,marg=m=>`<svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6"><path d="${[4,8,12,16].map(y=>`M${m} ${y}H${20-m}`).join('')}"/></svg>`;
@@ -184,7 +184,7 @@ function toc(){const R=rec(B.id),T=(q,n)=>D.sections[q.s].text.slice(q.o,q.e||q.
   dlg.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{R[key][b.dataset.x]={...R[key][b.dataset.x],del:1,t:Date.now()};save();paint();show();toc()});
   const n=dlg.querySelector('.now');if(n)n.scrollIntoView({block:'center'})}
 const wire=()=>dlg.querySelectorAll('[data-go]').forEach(b=>b.onclick=async()=>{const [x,y,e]=b.dataset.go.split(':').map(Number);dlg.close();await jump({s:x,o:y});if(e){hits={s:x,o:y,e};paint()}});
-let lastQ='';$('bfind').onclick=()=>{menu(false);sheet(`<div class="tabs"><input class="fld" id="q" type="search" placeholder="Search" aria-label="Search this book" autocomplete="off" autocorrect="off" enterkeyhint="search"></div><div id="qr"></div>`);
+let lastQ='';$('bfind').onclick=()=>{menu(false);sheet(`<div class="tabs"><input class="fld" id="q" type="search" placeholder="Search" aria-label="Search this book" autocomplete="off" autocorrect="off" enterkeyhint="search"><button class="gh" id="qx">Close</button></div><div id="qr"></div>`,true);$('qx').onclick=()=>dlg.close();
   const q=$('q');q.value=lastQ;const norm=x=>x.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s/g,' ').replace(/[A-ZÀ-Þ]/g,c=>c.toLowerCase());
   const f=()=>{lastQ=q.value;const w=norm(q.value.trim()),out=[];if(w.length>1)for(let i=0;i<D.sections.length&&out.length<200;i++){const S=D.sections[i],T=S.norm||(S.norm=norm(S.text));let k=-1;while((k=T.indexOf(w,k+1))>=0&&out.length<200)out.push([i,k])}
     $('qr').innerHTML=out.map(([i,k])=>{const T=D.sections[i].text,a=Math.max(0,k-35),e=k+w.length;return `<div class="li t"><button data-go="${i}:${k}:${e}"><span>${a?'…':''}${esc(T.slice(a,k))}<mark>${esc(T.slice(k,e))}</mark>${esc(T.slice(e,e+50))}…</span><small>${pct(B,{s:i,o:k})}%</small></button></div>`}).join('')||(w.length>1?'<p class="none">No matches.</p>':'');wire()};
